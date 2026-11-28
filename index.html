@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071b16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HAMED">
+<link rel="manifest" href="./manifest.json">
+<title>HAMED | حسابداری شخصی</title>
+<style>
+:root{
+ --bg:#071610;--panel:#10251d;--panel2:#142e24;--line:#254337;
+ --gold:#dfbd79;--gold2:#f3d99f;--text:#f5f4ed;--muted:#9db1a5;
+ --green:#65d6a0;--red:#ff8e83;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:
+ radial-gradient(ellipse at 85% -10%,#1c4935 0,transparent 38%),
+ radial-gradient(ellipse at 0% 50%,#10291e 0,transparent 35%),var(--bg);
+ color:var(--text);font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;padding:0 0 95px;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:18px 16px 30px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 22px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+ width:48px;height:48px;border-radius:16px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#f0d79f,#a77d39);color:#10251b;
+ font-weight:1000;font-size:19px;box-shadow:0 8px 25px #d5ae6040;
+}
+.brand h1{font-size:23px;letter-spacing:2px;margin:0;color:var(--gold2)}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px;letter-spacing:1.3px}
+.top-badge{border:1px solid #395847;background:#10291f;color:#c4d9ca;padding:8px 11px;border-radius:30px;font-size:11px}
+.hero{
+ position:relative;overflow:hidden;border:1px solid #6b5938;
+ background:linear-gradient(135deg,#1b3d2d,#0d2119 70%);
+ border-radius:28px;padding:22px;margin-bottom:17px;box-shadow:0 18px 40px #0004;
+}
+.hero:after{
+ content:"";position:absolute;width:190px;height:190px;border:1px solid #dfbd7925;
+ border-radius:50%;left:-75px;top:-95px;box-shadow:0 0 0 22px #dfbd7908,0 0 0 45px #dfbd7906;
+}
+.hero-label{font-size:12px;color:#c4d5c9}
+.hero-title{font-size:27px;font-weight:900;color:var(--gold2);margin:9px 0 5px}
+.hero-sub{font-size:11px;color:#a8beb0}
+.hero-line{height:1px;background:#ffffff20;margin:18px 0}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c0d0c5}
+.pill{border:1px solid #7c6844;color:var(--gold2);padding:7px 11px;border-radius:30px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}
+.section-head h2{font-size:15px;margin:0}
+.section-head span{font-size:10px;color:var(--muted)}
+.currency-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.money-card{
+ min-width:0;background:linear-gradient(155deg,#173629,#10251d);
+ border:1px solid #31513f;border-radius:22px;padding:16px;box-shadow:0 10px 24px #0002;
+}
+.money-card.usd{border-top:3px solid var(--gold)}
+.money-card.afn{border-top:3px solid #6acb9b}
+.money-top{display:flex;justify-content:space-between;align-items:center}
+.currency-name{font-size:12px;color:#d2e0d5}
+.currency-symbol{font-size:12px;color:var(--gold2);border:1px solid #5c543d;border-radius:10px;padding:6px 8px}
+.balance{font-size:clamp(19px,5vw,25px);font-weight:900;margin:15px 0 5px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.balance.negative{color:var(--red)}
+.money-card small{color:var(--muted);font-size:10px}
+.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px}
+.mini{background:#ffffff08;border-radius:12px;padding:9px 7px}
+.mini span{display:block;color:var(--muted);font-size:9px;margin-bottom:6px}
+.mini b{font-size:12px;direction:ltr;display:block;text-align:right;overflow-wrap:anywhere}
+.income-text{color:var(--green)}.expense-text{color:var(--red)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.action{
+ border:1px solid #345241;border-radius:18px;padding:15px 12px;
+ background:linear-gradient(145deg,#17372a,#10251c);color:var(--text);
+ display:flex;align-items:center;gap:12px;text-align:right;min-height:76px;
+}
+.action:active{transform:scale(.98)}
+.action-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px}
+.action.add .action-icon{background:#1d4934;color:#70dfa6}
+.action.pay .action-icon{background:#4a2a27;color:#ff9b8e}
+.action strong{display:block;font-size:13px}
+.action small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.panel{background:#10251d;border:1px solid var(--line);border-radius:20px;padding:15px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.field,select,textarea{
+ width:100%;background:#091a13;border:1px solid #345342;color:var(--text);
+ border-radius:13px;padding:12px;outline:none;min-width:0;
+}
+.field:focus,select:focus,textarea:focus{border-color:var(--gold)}
+.toolbar select{flex:1;min-width:120px}
+.transaction{display:flex;align-items:center;gap:11px;padding:13px 2px;border-bottom:1px solid #ffffff12}
+.transaction:last-child{border-bottom:0}
+.tx-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.tx-icon.in{background:#1a4933;color:#71dda4}
+.tx-icon.out{background:#4a2926;color:#ff978b}
+.tx-main{flex:1;min-width:0}
+.tx-title{font-size:12px;font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-meta{font-size:10px;color:var(--muted);margin-top:5px}
+.tx-side{text-align:left;direction:ltr}
+.tx-amount{font-size:13px;font-weight:bold}
+.tx-amount.in{color:var(--green)}.tx-amount.out{color:var(--red)}
+.tx-currency{font-size:9px;color:var(--muted);margin-top:4px}
+.tx-tools{display:flex;gap:5px;margin-top:6px;justify-content:flex-end}
+.mini-btn{border:1px solid #385344;background:#172e23;color:#cbd9ce;border-radius:8px;padding:5px 8px;font-size:10px}
+.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:12px}
+.empty-icon{font-size:30px;margin-bottom:9px}
+.bottom{
+ position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0b1c15ed;
+ backdrop-filter:blur(16px);border-top:1px solid #294638;
+ padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;
+}
+.bottom-inner{width:100%;max-width:700px;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.nav-btn{background:none;border:0;color:#81998b;font-size:10px;padding:6px 2px;border-radius:12px}
+.nav-btn span{display:block;font-size:19px;margin-bottom:4px}
+.nav-btn.active{background:#1a3829;color:var(--gold2)}
+.page{display:none}.page.active{display:block}
+.modal{
+ display:none;position:fixed;inset:0;background:#000a;z-index:20;
+ align-items:flex-end;justify-content:center;padding:15px;
+}
+.modal.show{display:flex}
+.modal-box{
+ width:100%;max-width:520px;max-height:90vh;overflow:auto;
+ background:#10251d;border:1px solid #49624f;border-radius:25px;padding:20px;
+ box-shadow:0 20px 60px #0008;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0;font-size:16px;color:var(--gold2)}
+.close{border:1px solid #405747;background:#172e23;color:white;border-radius:10px;width:34px;height:34px}
+.form-group{margin-bottom:13px}
+.form-group label{display:block;color:#b8cabe;font-size:11px;margin-bottom:7px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.date-row{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:8px}
+.primary{
+ width:100%;border:0;border-radius:14px;padding:14px;
+ background:linear-gradient(100deg,#e6c985,#bd9651);color:#17251b;font-weight:900;margin-top:8px;
+}
+.secondary{background:#1b392a;color:#dce9df;border:1px solid #45634e;border-radius:12px;padding:11px}
+.danger-btn{background:#4a2926;color:#ffb2a7;border:1px solid #76433d;border-radius:12px;padding:11px}
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.report-box{background:#173327;border:1px solid #31513f;border-radius:16px;padding:14px}
+.report-box small{display:block;color:var(--muted);font-size:10px}
+.report-box b{display:block;font-size:19px;margin-top:9px;direction:ltr;text-align:right;overflow-wrap:anywhere}
+.report-box em{display:block;font-size:10px;color:var(--gold2);font-style:normal;margin-top:4px}
+.notice{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}
+@media(max-width:380px){
+ .app{padding:13px 11px}.hero{padding:18px}.money-card{padding:12px}
+ .mini{padding:7px}.mini b{font-size:10px}.date-row{gap:5px}
+ .date-row select{padding:10px 5px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand">
+  <div class="logo">H</div>
+  <div><h1>HAMED</h1><small>PERSONAL ACCOUNTING</small></div>
+ </div>
+ <div class="top-badge">حسابداری شخصی</div>
+</header>
+
+<main>
+<section class="page active" id="homePage">
+ <div class="hero">
+  <div class="hero-label">خوش آمدید به سیستم حسابداری</div>
+  <div class="hero-title">HAMED</div>
+  <div class="hero-sub">مدیریت ساده و دقیق گرفت‌ها و رسیدها</div>
+  <div class="hero-line"></div>
+  <div class="hero-foot"><span>حساب‌های مالی شما</span><span class="pill" id="todayLabel">---</span></div>
+ </div>
+
+ <div class="section-head"><h2>خلاصه حساب‌ها</h2><span>دالر و افغانی جداگانه</span></div>
+ <div class="currency-grid" id="currencyCards"></div>
+
+ <div class="section-head"><h2>ثبت معامله جدید</h2><span>ثبت سریع</span></div>
+ <div class="actions">
+  <button class="action add" onclick="openTransaction('in')">
+   <span class="action-icon">＋</span><span><strong>ثبت گرفت</strong><small>پول دریافت‌شده</small></span>
+  </button>
+  <button class="action pay" onclick="openTransaction('out')">
+   <span class="action-icon">－</span><span><strong>ثبت رسید</strong><small>پول پرداخت‌شده</small></span>
+  </button>
+ </div>
+
+ <div class="section-head"><h2>آخرین معاملات</h2><span>جدیدترین ثبت‌ها</span></div>
+ <div class="panel"><div id="recentList"></div></div>
+</section>
+
+<section class="page" id="historyPage">
+ <div class="section-head"><h2>تاریخچه معاملات</h2><span id="historyCount">0 معامله</span></div>
+ <div class="panel">
+  <div class="toolbar">
+   <select id="filterType" onchange="renderHistory()">
+    <option value="all">همه معاملات</option><option value="in">گرفت‌ها</option><option value="out">رسیدها</option>
+   </select>
+   <select id="filterCurrency" onchange="renderHistory()">
+    <option value="all">تمام ارزها</option><option value="USD">دالر</option><option value="AFN">افغانی</option>
+   </select>
+  </div>
+  <div id="historyList"></div>
+ </div>
+</section>
+
+<section class="page" id="reportsPage">
+ <div class="section-head"><h2>گزارش حساب‌ها</h2><span>بر اساس تاریخ شمسی</span></div>
+ <div class="panel">
+  <div class="form-group">
+   <label>دوره گزارش</label>
+   <select id="reportPeriod" onchange="renderReports()">
+    <option value="all">تمام معاملات</option>
+    <option value="month">ماه جاری شمسی</option>
+    <option value="today">امروز شمسی</option>
+   </select>
+  </div>
+  <div class="section-head"><h2>گزارش دالر (USD)</h2></div>
+  <div class="report-grid" id="usdReport"></div>
+  <div class="section-head"><h2>گزارش افغانی (AFN)</h2></div>
+  <div class="report-grid" id="afnReport"></div>
+  <p class="notice">گزارش دالر و افغانی مستقل است و هیچ تبدیل ارزی انجام نمی‌شود.</p>
+ </div>
+</section>
+
+<section class="page" id="settingsPage">
+ <div class="section-head"><h2>تنظیمات و پشتیبان‌گیری</h2><span>مدیریت اطلاعات</span></div>
+ <div class="panel">
+  <div class="form-group">
+   <label>پشتیبان‌گیری از تمام معاملات</label>
+   <button class="secondary" style="width:100%" onclick="backupData()">⬇ دریافت فایل پشتیبان</button>
+  </div>
+  <div class="form-group">
+   <label>بازیابی اطلاعات از فایل پشتیبان</label>
+   <input class="field" type="file" id="restoreFile" accept=".json,application/json">
+   <button class="secondary" style="width:100%;margin-top:8px" onclick="restoreData()">بازیابی اطلاعات</button>
+  </div>
+  <div class="form-group">
+   <label>وضعیت ذخیره‌سازی</label>
+   <div class="report-box"><small>محل نگهداری اطلاعات</small><b style="font-size:14px;direction:rtl;text-align:right">حافظه همین گوشی</b><em>ذخیره خودکار فعال است</em></div>
+  </div>
+  <p class="notice">اطلاعات فقط در همین گوشی و مرورگر ذخیره می‌شود. با پاک‌کردن اطلاعات مرورگر ممکن است معاملات از بین بروند. مرتباً فایل پشتیبان بگیرید.</p>
+  <button class="danger-btn" style="width:100%;margin-top:10px" onclick="clearAllData()">پاک‌کردن تمام اطلاعات</button>
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="bottom">
+ <div class="bottom-inner">
+  <button class="nav-btn active" onclick="showPage('homePage',this)"><span>⌂</span>خانه</button>
+  <button class="nav-btn" onclick="showPage('historyPage',this)"><span>▤</span>تاریخچه</button>
+  <button class="nav-btn" onclick="showPage('reportsPage',this)"><span>▥</span>گزارش‌ها</button>
+  <button class="nav-btn" onclick="showPage('settingsPage',this)"><span>⚙</span>تنظیمات</button>
+ </div>
+</nav>
+
+<div class="modal" id="txModal">
+ <div class="modal-box">
+  <div class="modal-head">
+   <h3 id="modalTitle">ثبت معامله</h3>
+   <button class="close" onclick="closeModal()">×</button>
+  </div>
+  <form id="txForm">
+   <input type="hidden" id="editId">
+   <div class="form-group">
+    <label>نوع معامله</label>
+    <select id="txKind">
+     <option value="in">گرفت (پول دریافت‌شده)</option>
+     <option value="out">رسید (پول پرداخت‌شده)</option>
+    </select>
+   </div>
+   <div class="form-row">
+    <div class="form-group">
+     <label>مبلغ</label>
+     <input class="field" id="txAmount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="مثلاً 250" required>
+    </div>
+    <div class="form-group">
+     <label>واحد پول</label>
+     <select id="txCurrency">
+      <option value="USD">دالر (USD)</option>
+      <option value="AFN">افغانی (AFN)</option>
+     </select>
+    </div>
+   </div>
+   <div class="form-group">
+    <label>توضیحات معامله</label>
+    <input class="field" id="txNote" maxlength="100" placeholder="مثلاً دریافت پول از مشتری">
+   </div>
+   <div class="form-group">
+    <label>تاریخ هجری شمسی</label>
+    <div class="date-row">
+     <select id="solarYear" required aria-label="سال"></select>
+     <select id="solarMonth" required aria-label="ماه"></select>
+     <select id="solarDay" required aria-label="روز"></select>
+    </div>
+    <div class="notice" id="solarDatePreview">تاریخ انتخاب‌شده</div>
+   </div>
+   <button class="primary" type="submit" id="saveBtn">ذخیره معامله</button>
+  </form>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const STORAGE_KEY="hamedAccounting_v1";
+let transactions=[];
+
+const $=id=>document.getElementById(id);
+const monthNames=[
+ "حمل","ثور","جوزا","سرطان","اسد","سنبله",
+ "میزان","عقرب","قوس","جدی","دلو","حوت"
+];
+
+/* تقویم هجری شمسی با تقویم داخلی مرورگر، بدون نیاز به اینترنت */
+const solarFormatter=new Intl.DateTimeFormat(
+ "en-u-ca-persian-nu-latn",
+ {year:"numeric",month:"numeric",day:"numeric"}
+);
+
+function solarParts(date){
+ const parts=solarFormatter.formatToParts(date);
+ const get=type=>Number(parts.find(p=>p.type===type)?.value);
+ return {year:get("year"),month:get("month"),day:get("day")};
+}
+
+function pad(n){return String(n).padStart(2,"0")}
+
+function solarToday(){
+ return solarParts(new Date());
+}
+
+function solarString(p){
+ return `${p.year}/${pad(p.month)}/${pad(p.day)}`;
+}
+
+function solarMonthString(p){
+ return `${p.year}/${pad(p.month)}`;
+}
+
+/* تبدیل تاریخ هجری شمسی به میلادی برای اعتبارسنجی */
+function solarToGregorian(year,month,day){
+ if(!Number.isInteger(year)||!Number.isInteger(month)||!Number.isInteger(day))return null;
+ if(month<1||month>12||day<1||day>31)return null;
+
+ const approximateGregorianYear=year+621;
+ const start=new Date(approximateGregorianYear,2,1);
+ const end=new Date(approximateGregorianYear+1,3,10);
+
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+  const p=solarParts(d);
+  if(p.year===year&&p.month===month&&p.day===day){
+   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  }
+ }
+ return null;
+}
+
+function fillSolarDate(year,month,day){
+ const current=solarToday();
+ const y=year||current.year;
+ const m=month||current.month;
+ const d=day||current.day;
+
+ $("solarYear").innerHTML="";
+ for(let n=current.year-10;n<=current.year+5;n++){
+  const opt=document.createElement("option");
+  opt.value=n;opt.textContent=String(n);
+  $("solarYear").appendChild(opt);
+ }
+ $("solarYear").value=String(y);
+
+ $("solarMonth").innerHTML="";
+ monthNames.forEach((name,index)=>{
+  const opt=document.createElement("option");
+  opt.value=String(index+1);
+  opt.textContent=name;
+  $("solarMonth").appendChild(opt);
+ });
+ $("solarMonth").value=String(m);
+
+ updateSolarDays(d);
+}
+
+function updateSolarDays(selectedDay){
+ const y=Number($("solarYear").value);
+ const m=Number($("solarMonth").value);
+ const daySelect=$("solarDay");
+ const old=selectedDay||Number(daySelect.value)||1;
+
+ daySelect.innerHTML="";
+ for(let d=1;d<=31;d++){
+  const opt=document.createElement("option");
+  opt.value=String(d);
+  opt.textContent=String(d);
+  const valid=solarToGregorian(y,m,d)!==null;
+  opt.disabled=!valid;
+  daySelect.appendChild(opt);
+ }
+ const maxValid=[...daySelect.options].filter(o=>!o.disabled).length;
+ daySelect.value=String(Math.min(old,maxValid||1));
+ updateSolarPreview();
+}
+
+function selectedSolarDate(){
+ return {
+  year:Number($("solarYear").value),
+  month:Number($("solarMonth").value),
+  day:Number($("solarDay").value)
+ };
+}
+
+function updateSolarPreview(){
+ const p=selectedSolarDate();
+ $("solarDatePreview").textContent=
+  `تاریخ انتخاب‌شده: ${solarString(p)} هجری شمسی`;
+}
+
+$("solarYear").addEventListener("change",()=>updateSolarDays(1));
+$("solarMonth").addEventListener("change",()=>updateSolarDays(1));
+$("solarDay").addEventListener("change",updateSolarPreview);
+
+function loadData(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||"[]");
+  transactions=Array.isArray(saved)?saved:[];
+ }catch(e){transactions=[]}
+}
+
+function saveData(){
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));
+}
+
+function money(n){
+ return Number(n||0).toLocaleString("en-US",{
+  minimumFractionDigits:2,maximumFractionDigits:2
+ });
+}
+
+function currencyName(c){return c==="USD"?"دالر":"افغانی"}
+function symbol(c){return c==="USD"?"$":"AFN"}
+
+function esc(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function totals(currency,list=transactions){
+ const rows=list.filter(t=>t.currency===currency);
+ const income=rows.filter(t=>t.type==="in").reduce((s,t)=>s+Number(t.amount),0);
+ const expense=rows.filter(t=>t.type==="out").reduce((s,t)=>s+Number(t.amount),0);
+ return {income,expense,balance:income-expense,count:rows.length};
+}
+
+function renderCards(){
+ $("currencyCards").innerHTML=["USD","AFN"].map(c=>{
+  const t=totals(c);
+  return `<div class="money-card ${c==="USD"?"usd":"afn"}">
+   <div class="money-top">
+    <span class="currency-name">${currencyName(c)}</span>
+    <span class="currency-symbol">${symbol(c)}</span>
+   </div>
+   <div class="balance ${t.balance<0?"negative":""}">${money(t.balance)}</div>
+   <small>باقی‌مانده حساب</small>
+   <div class="mini-stats">
+    <div class="mini"><span>مجموع گرفت</span><b class="income-text">${money(t.income)}</b></div>
+    <div class="mini"><span>مجموع رسید</span><b class="expense-text">${money(t.expense)}</b></div>
+   </div>
+  </div>`;
+ }).join("");
+}
+
+function transactionHTML(t,tools=false){
+ const incoming=t.type==="in";
+ const kind=incoming?"گرفت":"رسید";
+ return `<div class="transaction">
+  <div class="tx-icon ${incoming?"in":"out"}">${incoming?"＋":"－"}</div>
+  <div class="tx-main">
+   <div class="tx-title">${esc(t.note||kind)}</div>
+   <div class="tx-meta">${kind} · ${esc(t.date||"")}</div>
+   ${tools?`<div class="tx-tools">
+    <button class="mini-btn" onclick="editTransaction('${t.id}')">ویرایش</button>
+    <button class="mini-btn" onclick="deleteTransaction('${t.id}')">حذف</button>
+   </div>`:""}
+  </div>
+  <div class="tx-side">
+   <div class="tx-amount ${incoming?"in":"out"}">${incoming?"+":"−"}${money(t.amount)}</div>
+   <div class="tx-currency">${symbol(t.currency)}</div>
+  </div>
+ </div>`;
+}
+
+function renderRecent(){
+ const rows=[...transactions]
+  .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).slice(0,5);
+
+ $("recentList").innerHTML=rows.length
+  ?rows.map(t=>transactionHTML(t)).join("")
+  :`<div class="empty"><div class="empty-icon">▤</div>هنوز معامله‌ای ثبت نشده است</div>`;
+}
+
+function renderHistory(){
+ const type=$("filterType").value;
+ const currency=$("filterCurrency").value;
+
+ const rows=[...transactions]
+  .filter(t=>(type==="all"||t.type===type)&&(currency==="all"||t.currency===currency))
+  .sort((a,b)=>(b.date||"").localeCompare(a.date||"")||
+   (b.createdAt||0)-(a.createdAt||0));
+
+ $("historyCount").textContent=rows.length.toLocaleString("en-US")+" معامله";
+ $("historyList").innerHTML=rows.length
+  ?rows.map(t=>transactionHTML(t,true)).join("")
+  :`<div class="empty"><div class="empty-icon">▤</div>معامله‌ای پیدا نشد</div>`;
+}
+
+function periodTransactions(){
+ const p=$("reportPeriod").value;
+ const now=solarToday();
+ const today=solarString(now);
+ const month=solarMonthString(now);
+
+ return transactions.filter(t=>{
+  if(p==="today")return t.date===today;
+  if(p==="month")return (t.date||"").slice(0,7)===month;
+  return true;
+ });
+}
+
+function reportHTML(c,list){
+ const t=totals(c,list);
+ return `
+ <div class="report-box"><small>مجموع گرفت</small><b class="income-text">${money(t.income)}</b><em>${symbol(c)}</em></div>
+ <div class="report-box"><small>مجموع رسید</small><b class="expense-text">${money(t.expense)}</b><em>${symbol(c)}</em></div>
+ <div class="report-box"><small>باقی‌مانده</small><b>${money(t.balance)}</b><em>${symbol(c)}</em></div>
+ <div class="report-box"><small>تعداد معاملات</small><b>${t.count.toLocaleString("en-US")}</b><em>معامله</em></div>`;
+}
+
+function renderReports(){
+ const rows=periodTransactions();
+ $("usdReport").innerHTML=reportHTML("USD",rows);
+ $("afnReport").innerHTML=reportHTML("AFN",rows);
+}
+
+function renderAll(){
+ $("todayLabel").textContent=solarString(solarToday());
+ renderCards();
+ renderRecent();
+ renderHistory();
+ renderReports();
+}
+
+function showPage(id,button){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ if(id==="historyPage")renderHistory();
+ if(id==="reportsPage")renderReports();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openTransaction(type){
+ $("txForm").reset();
+ $("editId").value="";
+ $("txKind").value=type;
+ $("txCurrency").value="USD";
+ fillSolarDate();
+ $("modalTitle").textContent=type==="in"?"ثبت گرفت جدید":"ثبت رسید جدید";
+ $("saveBtn").textContent="ذخیره معامله";
+ $("txModal").classList.add("show");
+}
+
+function closeModal(){
+ $("txModal").classList.remove("show");
+}
+
+function editTransaction(id){
+ const t=transactions.find(x=>x.id===id);
+ if(!t)return;
+
+ const parts=(t.date||"").split("/").map(Number);
+ if(parts.length!==3||parts.some(n=>!Number.isFinite(n))){
+  alert("تاریخ این معامله معتبر نیست.");
+  return;
+ }
+
+ $("editId").value=t.id;
+ $("txKind").value=t.type;
+ $("txAmount").value=t.amount;
+ $("txCurrency").value=t.currency;
+ $("txNote").value=t.note||"";
+ fillSolarDate(parts[0],parts[1],parts[2]);
+
+ $("modalTitle").textContent="ویرایش معامله";
+ $("saveBtn").textContent="ذخیره تغییرات";
+ $("txModal").classList.add("show");
+}
+
+function deleteTransaction(id){
+ if(!confirm("این معامله حذف شود؟"))return;
+ transactions=transactions.filter(t=>t.id!==id);
+ saveData();
+ renderAll();
+}
+
+$("txForm").addEventListener("submit",e=>{
+ e.preventDefault();
+
+ const amount=Number($("txAmount").value);
+ if(!Number.isFinite(amount)||amount<=0){
+  alert("لطفاً مبلغ معتبر وارد کنید.");
+  return;
+ }
+
+ const p=selectedSolarDate();
+ const gregorian=solarToGregorian(p.year,p.month,p.day);
+ if(!gregorian){
+  alert("تاریخ انتخاب‌شده معتبر نیست. لطفاً روز دیگری انتخاب کنید.");
+  return;
+ }
+
+ const id=$("editId").value;
+ const old=id?transactions.find(t=>t.id===id):null;
+
+ const item={
+  id:id||("TX"+Date.now()+Math.random().toString(16).slice(2,6)),
+  type:$("txKind").value,
+  amount:Math.round((amount+Number.EPSILON)*100)/100,
+  currency:$("txCurrency").value,
+  note:$("txNote").value.trim(),
+  date:solarString(p),
+  createdAt:old?.createdAt||Date.now()
+ };
+
+ if(id)transactions=transactions.map(t=>t.id===id?item:t);
+ else transactions.push(item);
+
+ saveData();
+ closeModal();
+ renderAll();
+});
+
+function backupData(){
+ const data={
+  app:"HAMED",
+  version:2,
+  calendar:"Jalali",
+  createdAt:new Date().toISOString(),
+  transactions
+ };
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="HAMED-backup-"+solarString(solarToday()).replaceAll("/","-")+".json";
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function restoreData(){
+ const file=$("restoreFile").files[0];
+ if(!file){
+  alert("ابتدا فایل پشتیبان را انتخاب کنید.");
+  return;
+ }
+
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+   const rows=Array.isArray(data)?data:data.transactions;
+
+   if(!Array.isArray(rows)||!rows.every(t=>
+    t&&["in","out"].includes(t.type)&&
+    ["USD","AFN"].includes(t.currency)&&
+    Number.isFinite(Number(t.amount))&&Number(t.amount)>0&&
+    /^\d{4}\/\d{2}\/\d{2}$/.test(t.date)&&
+    solarToGregorian(...t.date.split("/").map(Number))!==null
+   )){
+    throw new Error("invalid");
+   }
+
+   if(!confirm("اطلاعات فعلی با اطلاعات فایل پشتیبان جایگزین شود؟"))return;
+
+   transactions=rows.map(t=>({...t,amount:Number(t.amount)}));
+   saveData();
+   renderAll();
+   alert("اطلاعات با موفقیت بازیابی شد.");
+  }catch(e){
+   alert("فایل پشتیبان معتبر نیست یا تاریخ‌های آن درست نیست.");
+  }
+ };
+ reader.readAsText(file);
+}
+
+function clearAllData(){
+ if(!confirm("تمام معاملات برای همیشه پاک شوند؟ ابتدا از اطلاعات پشتیبان بگیرید."))return;
+ if(!confirm("آیا مطمئن هستید؟ این کار قابل برگشت نیست."))return;
+ transactions=[];
+ saveData();
+ renderAll();
+}
+
+$("txModal").addEventListener("click",e=>{
+ if(e.target===$("txModal"))closeModal();
+});
+
+loadData();
+renderAll();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js").catch(err=>console.log("SW:",err));
+ });
+}
+</script>
+</body>
+</html>
