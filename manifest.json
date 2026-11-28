@@ -1,0 +1,13 @@
+{
+  "name": "HAMED Personal Accounting",
+  "short_name": "HAMED",
+  "description": "سیستم ساده حسابداری حامد",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071610",
+  "theme_color": "#071b16"
+}
